@@ -1,16 +1,17 @@
 # Linus Romland’s webpages
 
-One image, three entry points. Run separate instances for the public site and the **LAN/VPN-only** dashboard. Never publish the dashboard container port to the internet. TLS and network access rules belong at ingress; changing this repository does not change DNS, Caddy or Authentik.
+One image, four entry points. Run separate instances for the public site and the **LAN/VPN-only** dashboard. Never publish the dashboard container port to the internet. TLS and network access rules belong at ingress; changing this repository does not change DNS, Caddy or Authentik.
 
 | `INDEX_FILE` | What it serves |
 | --- | --- |
 | `linusromland.com.html` (default) | Personal homepage at `/`; `romland.dev` returns a permanent redirect to `https://linusromland.com` with the original path and query. |
 | `dashboard.html` | Authentik sign-in and the current user’s app directory. Requires a confidential OIDC client; see [dashboard setup](dashboard-setup.md). |
 | `403.html` | Forbidden response for page requests, with shared assets still served normally. The public homepage instance also serves `/403.html` with HTTP 403. |
+| `404.html` | Not-found response for page requests. The homepage and private dashboard also show this page for unknown URLs. |
 
-Use the explicit file names above, not host-based switching between the public and private service. Front the public instance with Caddy for both public names, or redirect `romland.dev` directly at Caddy. To show the custom error when another service denies a request, configure ingress to serve the error page **without changing the original 403 to a 200 or redirect**. The browser also needs `/static/` on the same origin to load the error page’s styles and quote button. Do not replace login redirects, API errors or non-403 responses with the page.
+Use the explicit file names above, not host-based switching between the public and private service. Front the public instance with Caddy for both public names, or redirect `romland.dev` directly at Caddy. For upstream website errors, serve the matching error page **without changing its original 403 or 404 status**. The browser also needs `/static/` on the same origin for styles and theme controls. Leave login redirects, API responses and other status codes alone.
 
-The three views share system/light/dark appearance. The manual choice is remembered per origin; reduced-motion preferences disable the signal animation. The error message stays visible without JavaScript.
+All views share system/light/dark appearance. The manual choice is remembered per origin; reduced-motion preferences disable the signal animation. Each error response picks a headline for its status on the server, including when JavaScript is off.
 
 ## Local public preview
 
@@ -19,7 +20,7 @@ docker build -t webpages .
 docker run --rm -p 127.0.0.1:8080:80 webpages
 ```
 
-Open `http://localhost:8080/` and `http://localhost:8080/403.html`. The default image listens on port 80; `PORT` overrides it. No identity-provider credentials are needed in public mode.
+Open `http://localhost:8080/`, `/403.html` or any missing path such as `/404.html`. The default image listens on port 80; `PORT` overrides it. No identity-provider credentials are needed in public mode.
 
 ## Checks and publishing
 

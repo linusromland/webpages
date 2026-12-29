@@ -1,9 +1,18 @@
+{% if code == 403 %}
+  {% set label = '403 Forbidden' %}
+  {% set headline = ['This door takes its job very seriously.', 'The velvet rope says no.', 'The guest list begs to differ.', 'Good knock. Wrong badge.'] | random %}
+  {% set explanation = 'You don’t have permission to open this page.' %}
+{% else %}
+  {% set label = '404 Not Found' %}
+  {% set headline = ['The map ends here.', 'A fine address for absolutely nothing.', 'Even the pixels look lost.', 'The link left no forwarding address.'] | random %}
+  {% set explanation = 'There’s no page at this address. Check the link or head back home.' %}
+{% endif %}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>403 · Access denied</title>
+<title>{{ label }} · {{ headline }}</title>
 <link rel="stylesheet" href="/static/site.css">
 <script defer src="/static/site.js"></script>
 </head>
@@ -32,10 +41,9 @@
 <main class="errorview">
 <div class="errorgrid">
 <div>
-<p class="hi">403 Forbidden</p>
-<h1>Access denied.</h1>
-<p class="bio">You don’t have permission to open this page.</p>
-<p class="quote"><span id="quip" aria-live="polite">This door takes its job very seriously.</span> <button type="button" id="next-quip" hidden>Another quip</button></p>
+<p class="hi">{{ label }}</p>
+<h1>{{ headline }}</h1>
+<p class="bio">{{ explanation }}</p>
 <div class="social"><a href="https://linusromland.com/">Back to homepage</a>
 </div>
 </div>
@@ -44,7 +52,12 @@
 </defs>
 <g class="wire"><use href="#stopwire"/><path d="M18 105h32l16-16h28m63-13h26l18-18h46m-55 28h21l10-10h36"/>
 </g><use class="pulse" href="#stopwire"/><circle class="plate" cx="135" cy="75" r="31"/>
-<g class="lock"><rect x="123" y="72" width="24" height="18" rx="3"/><path d="M128 72v-7a7 7 0 0114 0v7m-7 7v4"/>
+<g class="symbol">
+{% if code == 403 %}
+<rect x="123" y="72" width="24" height="18" rx="3"/><path d="M128 72v-7a7 7 0 0114 0v7m-7 7v4"/>
+{% else %}
+<circle cx="131" cy="71" r="10"/><path d="m138 78 11 11"/><path d="M126 71h10" stroke-dasharray="2 4"/>
+{% endif %}
 </g>
 </svg>
 </div>

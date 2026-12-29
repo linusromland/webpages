@@ -139,8 +139,9 @@ def create_app(env):
         return response
 
     @app.errorhandler(403)
-    def forbidden(_error):
-        return render_template("403.html"), 403
+    @app.errorhandler(404)
+    def error_page(error):
+        return render_template("error.html", code=error.code), error.code
 
     @app.errorhandler(503)
     @app.errorhandler(requests.RequestException)

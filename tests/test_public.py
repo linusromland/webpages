@@ -20,13 +20,18 @@ class PublicRoutingTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertIn(b'https://github.com/linusromland', response.data)
 
-    def test_forbidden_stays_forbidden_but_its_assets_load(self):
-        for only, path in [(False, '/403.html'), (True, '/'), (True, '/some/private/path')]:
-            with self.subTest(only=only, path=path):
-                client = create_app(only).test_client()
+    def test_error_pages_preserve_status_and_load_their_assets(self):
+        cases = [(None, '/403.html', 403), (None, '/404.html', 404), (None, '/gone', 404),
+                 (403, '/', 403), (403, '/some/private/path', 403),
+                 (404, '/', 404), (404, '/nowhere', 404)]
+        for mode, path, status in cases:
+            with self.subTest(mode=mode, path=path):
+                client = create_app(mode).test_client()
                 with client.get(path) as response:
-                    self.assertEqual(response.status_code, 403)
-                    self.assertIn(b'Access denied', response.data)
+                    self.assertEqual(response.status_code, status)
+                    label = '403 Forbidden' if status == 403 else '404 Not Found'
+                    self.assertIn(label, response.get_data(as_text=True))
+                    self.assertIn(b'Back to homepage', response.data)
                 with client.get('/static/site.css') as css:
                     self.assertEqual(css.status_code, 200)
                     self.assertEqual(css.mimetype, 'text/css')

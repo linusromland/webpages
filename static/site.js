@@ -16,15 +16,3 @@ for (const radio of appearance) {
     } catch { /* The in-page selection still works. */ }
   });
 }
-
-const nextQuip = document.getElementById('next-quip');
-if (nextQuip) {
-  const quip = document.getElementById('quip');
-  const lines = [quip.textContent, 'The pixels waved. The lock did not.', 'Even the welcome mat needs a badge here.'];
-  let index = 0;
-  nextQuip.hidden = false;
-  nextQuip.addEventListener('click', () => {
-    index = (index + 1) % lines.length;
-    quip.textContent = lines[index];
-  });
-}
