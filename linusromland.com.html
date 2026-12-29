@@ -1,106 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Linus Romland</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
-	<link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
-            color: white;
-            text-align: center;
-            overflow: hidden;
-            position: relative;
-        }
-        .container {
-            position: relative;
-            z-index: 2;
-            text-transform: uppercase;
-            backdrop-filter: blur(10px);
-            padding: 30px 40px;
-            border-radius: 15px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
-        }
-        h1 {
-            font-size: 4rem;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
-        p {
-            font-size: 1.2rem;
-            margin: 10px 0 20px;
-            opacity: 0.8;
-        }
-        .links {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .links a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 1.2rem;
-            color: white;
-            font-weight: bold;
-            transition: all 0.3s ease-in-out;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-        }
-        .links a:hover {
-            background: rgba(255, 255, 255, 0.3);
-            color: #0d0d0d;
-        }
-        #tsparticles {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linus Romland</title>
+<link rel="stylesheet" href="/static/site.css">
+<script defer src="/static/site.js"></script>
 </head>
-<body>
-    <div id="tsparticles"></div>
-    <div class="container">
-        <h1>Linus Romland</h1>
-        <p>Software Developer from Kungälv, Sweden</p>
-        <div class="links">
-            <a href="https://github.com/linusromland" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://linkedin.com/in/linusromland" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-        </div>
-    </div>
-
-    <script>
-        tsParticles.load("tsparticles", {
-            fpsLimit: 60,
-            particles: {
-                move: { enable: true, speed: 1 },
-                number: { value: 80, density: { enable: true, area: 800 } },
-                opacity: { value: 0.5 },
-                size: { value: { min: 1, max: 3 } },
-                color: { value: "#fff" }
-            }
-        });
-    </script>
+<body class="site">
+<div class="inner">
+<header>
+<div class="brand">
+<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m5.5 6-4 4 4 4m9-8 4 4-4 4M12 3.5l-4 13"/>
+</svg><span class="public">linusromland.com</span>
+</div>
+<fieldset><legend>Appearance</legend>
+<input type="radio" name="theme" id="system" checked>
+<label for="system" title="Use system appearance"><span class="sr">System</span>
+<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="2"/><path d="M10 14v3m-4 0h8"/>
+</svg></label>
+<input type="radio" name="theme" id="light">
+<label for="light" title="Light appearance"><span class="sr">Light</span>
+<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M4 4l1.5 1.5m9 9L16 16M4 16l1.5-1.5m9-9L16 4"/>
+</svg></label>
+<input type="radio" name="theme" id="dark">
+<label for="dark" title="Dark appearance"><span class="sr">Dark</span>
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.8 12.2A7.8 7.8 0 0 1 7.9 2.9a7.6 7.6 0 1 0 8.9 9.3Z"/>
+</svg></label>
+</fieldset>
+</header>
+<main class="homeview">
+<div>
+<p class="hi">Hi, I’m</p>
+<h1><span>Linus</span> Romland.</h1>
+<p class="bio">Software developer from Kungälv, Sweden.</p>
+<div class="social"><a href="https://github.com/linusromland">View GitHub</a><a href="https://www.linkedin.com/in/linusromland/">LinkedIn ↗</a>
+</div>
+</div>
+<div class="art">
+<svg class="tracks" viewBox="0 0 380 205" aria-hidden="true">
+<defs><path id="p1" pathLength="100" d="M8 80h49q4 0 7 3l29 29q3 3 7 3h83q5 0 9-4l44-44q4-4 10-4h39q4 0 7-3l29-29h29"/><path id="p2" pathLength="100" d="M34 157h47q4 0 7-3l23-23q4-4 10-4h80q6 0 10 4l28 28q4 4 10 4h52l22-22h38"/>
+</defs>
+<g class="wire"><use href="#p1"/><use href="#p2"/><path d="M18 96h33l35 35h15m131-74 17-17h38m-19 108h28l20-20h25"/>
+</g>
+<g class="dot"><circle cx="8" cy="80" r="2.5"/><circle cx="350" cy="31" r="2.5"/><circle cx="34" cy="157" r="2.5"/><circle cx="361" cy="141" r="2.5"/>
+</g><use class="pulse" href="#p1"/><use class="pulse second" href="#p2"/>
+</svg>
+<img src="/static/avatar.png" alt="Linus’s illustrated avatar" width="269" height="269">
+</div>
+</main>
+</div>
 </body>
 </html>

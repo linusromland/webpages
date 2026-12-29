@@ -1,91 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/x-icon" href="/favicon.ico">
-		<title>403 Forbidden</title>
-		<style>
-			body {
-				font-family: 'Arial', sans-serif;
-				text-align: center;
-				margin: 0;
-				padding: 0;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				transition: background-color 0.3s;
-			}
-			.container {
-				max-width: 600px;
-				padding: 20px;
-				margin-top: 28vh;
-			}
-			.error-code {
-				font-size: 5em;
-				color: #ff6347;
-				margin: 0;
-			}
-			.message {
-				font-size: 1.5em;
-				margin: 10px 0;
-			}
-			.sub-message {
-				font-style: italic;
-				margin-bottom: 20px;
-			}
-			a {
-				text-decoration: none;
-				font-weight: bold;
-				border-bottom: 2px solid transparent;
-				transition: border-color 0.3s, color 0.3s;
-			}
-
-			/* Light mode */
-			@media (prefers-color-scheme: light) {
-				body {
-					background-color: #f7f7f7;
-					color: #333;
-				}
-				a {
-					color: #ff6347;
-				}
-				a:hover,
-				a:focus {
-					color: #d9534f;
-					border-bottom-color: #ff6347;
-				}
-			}
-			/* Dark mode */
-			@media (prefers-color-scheme: dark) {
-				body {
-					background-color: #2c2c2c;
-					color: #ccc;
-				}
-				a {
-					color: #ffa07a;
-				}
-				a:hover,
-				a:focus {
-					color: #ff7f50;
-					border-bottom-color: #ffa07a;
-				}
-			}
-		</style>
-		<script>
-			function getRootDomain() {
-				const url = new URL(window.location.href);
-				const domain = url.hostname.split('.').slice(-2).join('.');
-				return domain;
-			}
-		</script>
-	</head>
-	<body>
-		<div class="container">
-			<h1 class="error-code">403</h1>
-			<p class="message">Whoops! Looks like this page is off on a coffee break.</p>
-			<p class="sub-message">And guess what? It forgot to send your invite. How rude, right?</p>
-			<p>How about you <a href="#" onclick="window.location.href='http://' + getRootDomain();">head back home</a> and grab a coffee of your own?</p>
-		</div>
-	</body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>403 · Access denied</title>
+<link rel="stylesheet" href="/static/site.css">
+<script defer src="/static/site.js"></script>
+</head>
+<body class="site">
+<div class="inner">
+<header>
+<div class="brand">
+<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m5.5 6-4 4 4 4m9-8 4 4-4 4M12 3.5l-4 13"/>
+</svg><span class="public">linusromland.com</span>
+</div>
+<fieldset><legend>Appearance</legend>
+<input type="radio" name="theme" id="system" checked>
+<label for="system" title="Use system appearance"><span class="sr">System</span>
+<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="2"/><path d="M10 14v3m-4 0h8"/>
+</svg></label>
+<input type="radio" name="theme" id="light">
+<label for="light" title="Light appearance"><span class="sr">Light</span>
+<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M4 4l1.5 1.5m9 9L16 16M4 16l1.5-1.5m9-9L16 4"/>
+</svg></label>
+<input type="radio" name="theme" id="dark">
+<label for="dark" title="Dark appearance"><span class="sr">Dark</span>
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.8 12.2A7.8 7.8 0 0 1 7.9 2.9a7.6 7.6 0 1 0 8.9 9.3Z"/>
+</svg></label>
+</fieldset>
+</header>
+<main class="errorview">
+<div class="errorgrid">
+<div>
+<p class="hi">403 Forbidden</p>
+<h1>Access denied.</h1>
+<p class="bio">You don’t have permission to open this page.</p>
+<p class="quote"><span id="quip" aria-live="polite">This door takes its job very seriously.</span> <button type="button" id="next-quip" hidden>Another quip</button></p>
+<div class="social"><a href="https://linusromland.com/">Back to homepage</a>
+</div>
+</div>
+<svg class="lockart" viewBox="0 0 270 140" aria-hidden="true">
+<defs><path id="stopwire" pathLength="100" d="M5 87h30l20-20h35l9 9h15"/>
+</defs>
+<g class="wire"><use href="#stopwire"/><path d="M18 105h32l16-16h28m63-13h26l18-18h46m-55 28h21l10-10h36"/>
+</g><use class="pulse" href="#stopwire"/><circle class="plate" cx="135" cy="75" r="31"/>
+<g class="lock"><rect x="123" y="72" width="24" height="18" rx="3"/><path d="M128 72v-7a7 7 0 0114 0v7m-7 7v4"/>
+</g>
+</svg>
+</div>
+</main>
+</div>
+</body>
 </html>
