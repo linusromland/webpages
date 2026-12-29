@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements.txt
+!public.py
+!dashboard.py
+!entrypoint.sh
+!favicon.ico
+!*.html
+!static/
+!static/**
