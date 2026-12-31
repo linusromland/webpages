@@ -21,7 +21,26 @@ SCOPE = "openid profile goauthentik.io/api"
 CALLBACK = "/oauth/callback"
 TIMEOUT = (2, 4)  # connect and read timeouts, seconds
 MAX_PAGE_BYTES = 2 * 1024 * 1024
-HINTS = {"grafana": "Metrics, dashboards and logs", "proxmox": "Virtual machines and consoles"}
+# Presentation only: an app appears only if Authentik returned a valid launch link.
+SECTIONS = {
+    "Everyday": {"files": "NAS files", "homeassistant": "Smart home", "jellyfin": "Watch media"},
+    "Media tools": {"radarr": "Movies", "sonarr": "TV series", "prowlarr": "Indexers", "qbittorrent": "Transfer queue"},
+    "Infrastructure": {"proxmox": "Virtual machines", "grafana": "Metrics and logs"},
+}
+
+
+def group_apps(apps):
+    remaining = {app["slug"]: app for app in apps}
+    groups = {}
+    for section, labels in SECTIONS.items():
+        rows = [remaining.pop(slug) | {"icon": slug, "caption": caption}
+                for slug, caption in labels.items() if slug in remaining]
+        if rows:
+            groups[section] = rows
+    if remaining:
+        groups["Other apps"] = [app | {"icon": "other", "caption": app["description"]}
+                                for app in sorted(remaining.values(), key=lambda app: app["name"].casefold())]
+    return groups
 
 
 def https_url(value):
@@ -48,7 +67,7 @@ def launcher_entry(item, origin, dashboard_slug):
         url = origin + url
     if not https_url(url):
         return None
-    description = item.get("meta_description") or HINTS.get(slug.lower()) or HINTS.get(name.lower(), "")
+    description = item.get("meta_description") or ""
     return {"slug": slug, "name": name, "url": url, "description": description}
 
 
@@ -161,7 +180,7 @@ def create_app(env):
                 session.clear()
             return provider.authorize_redirect(callback.geturl())
         apps = list_apps(origin, dashboard_slug, session["access_token"])
-        return render_template("dashboard.html", username=session["username"], apps=apps)
+        return render_template("dashboard.html", username=session["username"], groups=group_apps(apps))
 
     @app.get(CALLBACK)
     def finish_login():
