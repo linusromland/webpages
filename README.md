@@ -5,7 +5,7 @@ One image, four entry points. Run separate instances for the public site and the
 | `INDEX_FILE` | What it serves |
 | --- | --- |
 | `linusromland.com.html` (default) | Personal homepage at `/`; `romland.dev` returns a permanent redirect to `https://linusromland.com` with the original path and query. |
-| `dashboard.html` | Authentik sign-in and the current user’s app directory. Requires a confidential OIDC client; see [dashboard setup](dashboard-setup.md). |
+| `dashboard.html` | Authentik sign-in and a searchable launcher grouped into Everyday, Media tools and Infrastructure. Newly assigned services appear under Other apps. Only the signed-in user’s apps are shown. See [dashboard setup](dashboard-setup.md). |
 | `403.html` | Forbidden response for page requests, with shared assets still served normally. The public homepage instance also serves `/403.html` with HTTP 403. |
 | `404.html` | Not-found response for page requests. The homepage and private dashboard also show this page for unknown URLs. |
 

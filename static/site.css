@@ -241,80 +241,48 @@ h1 span {
     margin:12px 0 19px;
   }
 }
-.dashview,.errorview {
+.errorview {
   padding:clamp(34px,6cqw,65px) 2%;
 }
-.dashview {
-  max-width:740px;
-  margin:auto;
-}
-.dashview h1,.errorview h1 {
+.errorview h1 {
   font-size:clamp(34px,5cqw,54px);
   letter-spacing:-.05em;
 }
-.dashhead {
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  gap:12px;
+.dashview { padding:clamp(28px,4cqw,44px) 0; }
+.dashview [hidden] { display:none; }
+.dashhead { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; }
+.dashhead h1 { font-size:clamp(28px,4cqw,36px); letter-spacing:-.045em; }
+.account { margin:6px 0 0; color:var(--mut); font-size:13px; }
+.account strong { color:var(--ink); }
+.appsearch { display:flex; align-items:center; gap:8px; width:180px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; color:var(--mut); }
+.appsearch:focus-within { outline:2px solid var(--blue); outline-offset:2px; }
+.appsearch input { width:100%; min-width:0; border:0; outline:0; background:none; color:var(--ink); font:inherit; font-size:14px; }
+.appsearch input::placeholder { color:var(--mut); opacity:1; }
+.appgroup { margin-top:24px; }
+.appgroup h2 { display:flex; align-items:center; gap:9px; margin:0 0 6px; color:var(--mut); font-size:13px; font-weight:650; }
+.appgroup h2::after { content:""; flex:1; height:1px; background:var(--line); }
+.groupcount { font:12px ui-monospace,monospace; }
+.appdir { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; margin:0; padding:0; list-style:none; }
+.appdir.everyday { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.appdir a { display:flex; align-items:center; gap:12px; min-height:60px; padding:6px 4px; border-radius:8px; color:var(--ink); text-decoration:none; overflow-wrap:anywhere; }
+.appdir a:hover,.appdir a:focus-visible { background:var(--pill); }
+.appdir b { display:block; font-size:16px; font-weight:640; letter-spacing:-.02em; }
+.appdir small { display:block; color:var(--mut); font-size:13px; }
+#no-matches { color:var(--mut); }
+.appmark { --accent:var(--blue); flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:color-mix(in srgb,var(--accent) 12%,var(--bg)); color:color-mix(in srgb,var(--accent) 78%,var(--ink)); }
+.appmark svg { width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+.files { --accent:#83acff; } .homeassistant { --accent:#48adce; } .jellyfin { --accent:#ac8feb; }
+.radarr { --accent:#d9ae38; } .sonarr { --accent:#60a5e8; } .prowlarr { --accent:#d58860; }
+.qbittorrent { --accent:#76a4ee; } .proxmox { --accent:#ec915c; } .grafana { --accent:#e9a43e; }
+@container(max-width:640px) {
+  .appdir.everyday { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-.account {
-  font-size:13px;
-  color:var(--mut);
-  margin:7px 0 0;
-}
-.account strong {
-  color:var(--ink);
-  font-weight:550;
-}
-.appcount {
-  font-size:13px;
-  color:var(--mut);
-  margin:0;
-}
-.appdir {
-  margin:24px 0 0;
-  padding:0;
-  list-style:none;
-  border-top:1px solid var(--line);
-}
-.appdir a {
-  display:grid;
-  align-items:center;
-  overflow-wrap:anywhere;
-  grid-template-columns:42px minmax(0,1fr) auto;
-  gap:16px;
-  text-decoration:none;
-  color:var(--ink);
-  padding:19px 2px;
-  border-bottom:1px solid var(--line);
-}
-.appdir a:hover {
-  background:var(--pill);
-}
-.appdir h2 {
-  margin:0;
-  font-size:19px;
-  letter-spacing:-.03em;
-}
-.appdir p {
-  color:var(--mut);
-  margin:2px 0 0;
-  font-size:14px;
-}
-.appdir svg {
-  width:38px;
-  height:38px;
-  stroke:var(--blue);
-  fill:none;
-  stroke-width:1.55;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.jump {
-  color:var(--blue);
-  font-size:18px;
-  font-weight:450;
+@container(max-width:460px) {
+  .dashhead { align-items:stretch; flex-direction:column; }
+  .appsearch { width:100%; }
+  .appdir,.appdir.everyday { grid-template-columns:1fr; }
+  .appdir a { min-height:50px; }
+  .appgroup { margin-top:18px; }
 }
 .errorgrid {
   display:grid;
@@ -363,29 +331,7 @@ h1 span {
     width:180px;
     justify-self:start;
   }
-  .dashhead {
-    align-items:start;
-  }
-  .appdir a {
-    grid-template-columns:32px minmax(0,1fr) auto;
-    gap:10px;
-  }
-  .appdir svg {
-    width:30px;
-    height:30px;
-  }
-  .dashview,.errorview {
+  .errorview {
     padding:30px 0 20px;
-  }
-}
-.appdir img {
-  width:38px;
-  height:38px;
-  object-fit:contain;
-}
-@container(max-width:570px) {
-  .appdir img {
-    width:30px;
-    height:30px;
   }
 }
